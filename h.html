@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>جدول المواد المحفّز - نسخة حماسية</title>
+<style>
+body{
+    background:#0c0c1a;
+    font-family: Arial, sans-serif;
+    color:white;
+    direction: rtl;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:700px;
+    margin:auto;
+}
+
+.progress{
+    margin-bottom:10px;
+    font-size:18px;
+    font-weight:bold;
+    text-align:center;
+}
+
+.progress-bar{
+    background:#1a1a2e;
+    border-radius:10px;
+    height:25px;
+    overflow:hidden;
+    margin-bottom:10px;
+}
+
+#progressBar{
+    width:0%;
+    height:100%;
+    border-radius:10px;
+    transition:0.5s;
+    background: linear-gradient(90deg,#FDB5CE,#9929EA,#6594B1,#7B7BDF,#F1E9E9,#982598);
+}
+
+.reset-btn{
+    display:block;
+    margin:10px auto 25px auto;
+    padding:12px 25px;
+    font-size:18px;
+    background:#ff4d4d;
+    color:white;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow:0 0 10px #ff4d4d;
+}
+
+.reset-btn:hover{
+    background:#ff6a6a;
+}
+
+.day{
+    background:#0f1b3d;
+    border-radius:15px;
+    padding:20px;
+    margin-bottom:15px;
+    box-shadow:0 0 10px rgba(0,255,255,0.2);
+    transition:0.3s;
+}
+
+.day-header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.day-name{
+    font-size:22px;
+    font-weight:bold;
+    text-shadow:0 0 5px #00fff7;
+}
+
+.done{
+    display:flex;
+    align-items:center;
+    gap:5px;
+    font-size:16px;
+    color:#7cff00;
+}
+
+.subjects{
+    margin-top:15px;
+}
+
+.subject{
+    border-radius:12px;
+    padding:12px;
+    margin:8px 0;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#1a1a2e;
+    text-shadow:0 0 3px black;
+    font-size:18px;
+    transition:0.5s;
+}
+
+.subject.done-subject{
+    box-shadow:0 0 10px #fff;
+    transform: scale(1.03);
+    background: linear-gradient(90deg,#FDB5CE,#9929EA,#6594B1,#7B7BDF,#F1E9E9,#982598);
+}
+
+#motivation{
+    text-align:center;
+    font-size:22px;
+    margin-bottom:15px;
+    font-weight:bold;
+}
+
+/* انيميشن توهج الحواف للـ day */
+@keyframes glowBorder {
+  0%, 100% {
+    box-shadow: 0 0 10px #FDB5CE, 0 0 20px #9929EA, 0 0 30px #6594B1, 0 0 40px #7B7BDF, 0 0 50px #F1E9E9, 0 0 60px #982598;
+  }
+  50% {
+    box-shadow: 0 0 20px #FDB5CE, 0 0 30px #9929EA, 0 0 40px #6594B1, 0 0 50px #7B7BDF, 0 0 60px #F1E9E9, 0 0 70px #982598;
+  }
+}
+
+.day.done-day {
+    animation: glowBorder 2s infinite;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div class="progress">نسبة إنجاز الأسبوع: <span id="progressPercent">0%</span></div>
+<div class="progress-bar">
+    <div id="progressBar"></div>
+</div>
+
+<div id="motivation"></div>
+
+<button class="reset-btn" onclick="resetAll()">إعادة التعيين</button>
+
+<!-- الأيام والمواد -->
+<div class="day" id="day-sat">
+    <div class="day-header">
+        <span class="day-name">السبت (<span class="date"></span>)</span>
+        <label class="done">
+            خلصت؟
+            <input type="checkbox" aria-label="السبت" onchange="toggleDone(this,'sat')">
+        </label>
+    </div>
+    <div class="subjects">
+        <div class="subject" id="sub-sat-physics">
+            ⚛️ فيزياء
+            <a href="https://abdelmaaboud.com/packages/25" target="_blank">فتح</a>
+        </div>
+    </div>
+</div>
+
+<div class="day" id="day-sun">
+    <div class="day-header">
+        <span class="day-name">الأحد (<span class="date"></span>)</span>
+        <label class="done">
+            خلصت؟
+            <input type="checkbox" aria-label="الأحد" onchange="toggleDone(this,'sun')">
+        </label>
+    </div>
+    <div class="subjects">
+        <div class="subject" id="sub-sun-math">
+            📐 رياضيات
+            <a href="https://www.jawacademy.net/course-details/240" target="_blank">فتح</a>
+        </div>
+        <div class="subject" id="sub-sun-chemistry">
+            🧪 كيمياء
+            <a href="https://khaled-sakr.com/userprofile/course/117" target="_blank">فتح</a>
+        </div>
+    </div>
+</div>
+
+<div class="day" id="day-mon">
+    <div class="day-header">
+        <span class="day-name">الاثنين (<span class="date"></span>)</span>
+        <label class="done">
+            خلصت؟
+            <input type="checkbox" aria-label="الاثنين" onchange="toggleDone(this,'mon')">
+        </label>
+    </div>
+    <div class="subjects">
+        <div class="subject" id="sub-mon-arabic">
+            📖 عربي
+            <a href="https://bassthalk.com/course/1016" target="_blank">فتح</a>
+        </div>
+        <div class="subject" id="sub-mon-english">
+            🌍 إنجليزي
+            <a href="https://share.google/MAbRBjrFjvMt1isX1" target="_blank">فتح</a>
+        </div>
+    </div>
+</div>
+
+<div class="day" id="day-tue">
+    <div class="day-header">
+        <span class="day-name">الثلاثاء (<span class="date"></span>)</span>
+        <label class="done">
+            خلصت؟
+            <input type="checkbox" aria-label="الثلاثاء" onchange="toggleDone(this,'tue')">
+        </label>
+    </div>
+    <div class="subjects">
+        <div class="subject" id="sub-tue-physics">
+            ⚛️ فيزياء
+            <a href="https://abdelmaaboud.com/packages/25" target="_blank">فتح</a>
+        </div>
+    </div>
+</div>
+
+<div class="day" id="day-wed">
+    <div class="day-header">
+        <span class="day-name">الأربعاء (<span class="date"></span>)</span>
+        <label class="done">
+            خلصت؟
+            <input type="checkbox" aria-label="الأربعاء" onchange="toggleDone(this,'wed')">
+        </label>
+    </div>
+    <div class="subjects">
+        <div class="subject" id="sub-wed-math">
+            📐 رياضيات
+            <a href="https://www.jawacademy.net/course-details/240" target="_blank">فتح</a>
+        </div>
+    </div>
+</div>
+
+<div class="day" id="day-thu">
+    <div class="day-header">
+        <span class="day-name">الخميس (<span class="date"></span>)</span>
+        <label class="done">
+            خلصت؟
+            <input type="checkbox" aria-label="الخميس" onchange="toggleDone(this,'thu')">
+        </label>
+    </div>
+    <div class="subjects">
+        <div class="subject" id="sub-thu-history">
+            🏺 تاريخ
+            <a href="#" target="_blank">فتح</a>
+        </div>
+    </div>
+</div>
+
+</div>
+
+<script>
+// تواريخ الأسبوع
+function showWeekDates(){
+    const today = new Date();
+    const dayOfWeek = today.getDay();
+    let saturday = new Date(today);
+    saturday.setDate(today.getDate() - ((dayOfWeek + 1) % 7));
+    const days = ["sat","sun","mon","tue","wed","thu"];
+    days.forEach((id,i)=>{
+        const d = new Date(saturday);
+        d.setDate(saturday.getDate() + i);
+        const dateStr = d.getDate() + "/" + (d.getMonth()+1);
+        document.querySelector(`#day-${id} .date`).innerText = dateStr;
+    });
+}
+
+// رسائل تحفيزية ملونة
+const messages = [
+    {text:"أحسنت! 🌟",color:"#FFD700"},
+    {text:"استمر! 💪",color:"#00FF00"},
+    {text:"عمل رائع! 🎉",color:"#FF69B4"},
+    {text:"أنت قوي! 🔥",color:"#FF4500"}
+];
+
+function showMotivation(){
+    const msg = messages[Math.floor(Math.random()*messages.length)];
+    const el = document.getElementById("motivation");
+    el.innerText = msg.text;
+    el.style.color = msg.color;
+}
+
+// تفعيل/إلغاء الإنجاز
+function toggleDone(cb,id){
+    localStorage.setItem(id,cb.checked);
+    const dayElem = document.getElementById('day-' + id);
+    const subjects = dayElem.querySelectorAll('.subject');
+    
+    if(cb.checked){
+        dayElem.classList.add('done-day'); // توهج على الكبير
+        subjects.forEach(sub=>{
+            sub.classList.add('done-subject'); // تحول اللون بعد الضغط
+        });
+        if(!dayElem.querySelector('.day-name').textContent.includes(" 🎉")){
+            dayElem.querySelector('.day-name').textContent += " 🎉";
+        }
+        showMotivation();
+    } else {
+        dayElem.classList.remove('done-day');
+        subjects.forEach(sub=>{
+            sub.classList.remove('done-subject'); // يرجع غامق
+        });
+        dayElem.querySelector('.day-name').textContent = dayElem.querySelector('.day-name').textContent.replace(" 🎉","");
+    }
+    updateProgress();
+}
+
+// شريط التقدم
+function updateProgress(){
+    let total = 6;
+    let done = 0;
+    ["sat","sun","mon","tue","wed","thu"].forEach(id=>{
+        if(localStorage.getItem(id)==="true") done++;
+    });
+    const percent = Math.round((done/total)*100);
+    document.getElementById("progressPercent").innerText = percent + "%";
+    document.getElementById("progressBar").style.width = percent + "%";
+}
+
+// إعادة التعيين
+function resetAll(){
+    ["sat","sun","mon","tue","wed","thu"].forEach(id=>{
+        localStorage.removeItem(id);
+        const cb = document.querySelector(`input[onchange*="${id}"]`);
+        cb.checked = false;
+        const dayElem = document.getElementById('day-' + id);
+        dayElem.classList.remove('done-day');
+        dayElem.querySelectorAll('.subject').forEach(sub=>{
+            sub.classList.remove('done-subject');
+        });
+        dayElem.querySelector('.day-name').textContent = dayElem.querySelector('.day-name').textContent.replace(" 🎉","");
+    });
+    updateProgress();
+    document.getElementById("motivation").innerText = "";
+}
+
+// عند التحميل
+window.onload = ()=>{
+    showWeekDates();
+    ["sat","sun","mon","tue","wed","thu"].forEach(id=>{
+        const saved = localStorage.getItem(id);
+        if(saved==="true"){
+            const cb = document.querySelector(`input[onchange*="${id}"]`);
+            cb.checked = true;
+            toggleDone(cb,id);
+        }
+    });
+    updateProgress();
+}
+</script>
+
+</body>
+</html>
